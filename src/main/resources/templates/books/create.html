@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="layout/layout :: layout(~{::content})">
+
+<div th:fragment="content">
+
+    <h1 style="
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: #28a745;
+        margin-bottom: 25px;
+        letter-spacing: -0.5px;
+    ">
+        ➕ Input Obat Masuk
+    </h1>
+
+    <div style="
+        max-width: 500px;
+        margin: 0 auto;
+        padding: 30px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        border-left: 5px solid #28a745;
+    ">
+        <form th:action="@{/books}" method="post">
+            
+            <div class="mb-3">
+                <label for="title" class="form-label" style="font-weight: 600; color: #343a40;">Nama Obat</label>
+                <input type="text" id="title" name="title" class="form-control" required
+                       placeholder="Contoh: Paracetamol 500mg"
+                       style="border-radius: 8px; padding: 10px; border: 1px solid #ced4da;">
+            </div>
+
+            <div class="mb-4">
+                <label for="author" class="form-label" style="font-weight: 600; color: #343a40;">Manufaktur / Pabrik</label>
+                <input type="text" id="author" name="author" class="form-control" required
+                       placeholder="Contoh: Kimia Farma"
+                       style="border-radius: 8px; padding: 10px; border: 1px solid #ced4da;">
+            </div>
+            
+            <div class="mb-4">
+                <label for="year" class="form-label" style="font-weight: 600; color: #343a40;">Stok (Unit) / Tahun Exp</label>
+                <input type="number" id="year" name="year" class="form-control" required
+                       placeholder="2025"
+                       style="border-radius: 8px; padding: 10px; border: 1px solid #ced4da;">
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100"
+                    style="
+                        background: #28a745;
+                        border: none;
+                        padding: 12px;
+                        border-radius: 50px;
+                        font-weight: 700;
+                        font-size: 1rem;
+                    ">
+                💾 Simpan Data Obat
+            </button>
+        </form>
+    </div>
+
+    <div style="max-width: 500px; margin: 20px auto 0 auto;">
+        <a th:href="@{/books}" style="text-decoration: none; color: #6c757d; font-weight: 500;">
+            ← Kembali ke Daftar Obat
+        </a>
+    </div>
+
+</div>
+</html>

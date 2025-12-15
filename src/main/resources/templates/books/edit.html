@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="layout/layout :: layout(~{::content})">
+
+<div th:fragment="content">
+
+    <h1 style="margin-bottom: 20px;">✏️ Edit Book</h1>
+
+    <form th:action="@{'/books/update/' + ${book.id}}" method="post"
+          style="
+              max-width: 400px;
+              padding: 20px;
+              background: white;
+              border-radius: 10px;
+              box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+          "
+    >
+        <label style="font-weight: bold;">Title:</label>
+        <input type="text" name="title" th:value="${book.title}" required
+               style="
+                   width: 100%;
+                   padding: 10px;
+                   margin: 8px 0 16px 0;
+                   border: 1px solid #ccc;
+                   border-radius: 6px;
+               "
+        >
+
+        <label style="font-weight: bold;">Author:</label>
+        <input type="text" name="author" th:value="${book.author}" required
+               style="
+                   width: 100%;
+                   padding: 10px;
+                   margin: 8px 0 16px 0;
+                   border: 1px solid #ccc;
+                   border-radius: 6px;
+               "
+        >
+
+        <button type="submit"
+                style="
+                    width: 100%;
+                    background: #2196F3;
+                    color: white;
+                    padding: 10px;
+                    border: none;
+                    border-radius: 6px;
+                    font-size: 16px;
+                    cursor: pointer;
+                ">
+            Update
+        </button>
+    </form>
+
+    <br>
+    <a th:href="@{/books}"
+       style="text-decoration: none; color: #555;">
+        ← Back to list
+    </a>
+
+</div>
+
+</html>
